@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v32 — animated 2D prize wheel -->
+<!-- Codex v33 — illustrated quest rules -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -716,6 +716,23 @@ body.map-mode,body.room-mode,body.final-mode{
   .prize-rotor{animation:none;will-change:auto}
 }
 
+
+ .map-mode #snow{z-index:1}
+ .quest-guide{max-width:470px;margin:17px auto 4px;padding:14px 16px 8px;text-align:left;
+   background:linear-gradient(145deg,#24463f,#17332f);border:1px solid #aa8555;
+   border-radius:17px;box-shadow:0 7px 22px #091a2280,inset 0 0 0 3px #ffffff0b}
+ .quest-guide h2{margin:0 0 5px;color:#ffe0a2;font:400 22px/1.2 Georgia,serif}
+ .quest-guide ol{list-style:none;padding:0;margin:0}
+ .quest-guide li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:11px;
+   margin:0;padding:9px 0;border-top:1px solid #d5b77b35}
+ .quest-guide li:first-child{border-top:0}
+ .guide-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+   background:#ffffff0b;border:1px solid #d6b77b42}
+ .guide-icon img,.guide-icon svg{display:block;width:34px;height:34px;object-fit:contain}
+ .guide-icon img{border-radius:8px}
+ .quest-guide strong{display:block;color:#ffdfa0;font-size:16px;line-height:1.2}
+ .house-intro .quest-guide p{margin:3px 0 0;color:#e0e6dd;font-size:13px;line-height:1.35}
+ @media(min-width:700px){.quest-guide{padding:16px 20px 10px}}
 </style>
 </head>
 <body>
@@ -1223,10 +1240,23 @@ window.openLetter=function(){
     +'<button class="btn" onclick="closeSheet();markLetter()">В домик</button></div>');
 };
 function facadeIntro(){
+  var windowIcon='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="37" rx="4" fill="#d39a55" stroke="#f8d693" stroke-width="2"/><rect x="11" y="9" width="26" height="28" rx="2" fill="#744b36"/><rect x="14" y="12" width="20" height="22" rx="1" fill="#ffcf79"/><path d="M24 12v22M14 23h20" stroke="#9e6138" stroke-width="2.5"/><path d="M5 38h38v5H5z" fill="#e1ae6e"/><path d="M5 38q5-4 10-1t11-1 10 1 7 0v3H5z" fill="#edf4ff"/><path d="M16 14l5 4-5 3z" fill="#fff1ba" opacity=".8"/></svg>';
+  var steps=[
+    [windowIcon,"Открывай окошки","В каждой комнате тебя ждут задание и загадка."],
+    [null,"Выполняй задания","За задание получишь 100 ❄, за загадку ещё 30 ❄. В золотых комнатах задание приносит вдвое больше."],
+    [null,"Собирай снежинки","Одна попытка в розыгрыше стоит 200 ❄."],
+    [null,"Выигрывай призы","Зайди в дверь с подарками и крути колесо. Тебя ждут промокоды и шуточные призы!"]
+  ];
+  var icons=[null,ICONS.craft,ICONS.snow,ICONS.ticket];
   return '<section class="house-intro">'
     +'<div class="eyebrow">Квест для Полины · 2027</div>'
     +'<h1>В ожидании <em>Нового года</em></h1>'
-    +'<p>Полина, выбери любое окошко и загляни в комнату.</p></section>';
+    +'<section class="quest-guide" aria-label="Правила квеста"><h2>Как играть</h2><ol>'
+    +steps.map(function(s,i){
+      var icon=s[0]||'<img src="'+icons[i]+'" alt="">';
+      return '<li><span class="guide-icon" aria-hidden="true">'+icon+'</span><div><strong>'+s[1]+'</strong><p>'+s[2]+'</p></div></li>';
+    }).join("")
+    +'</ol></section></section>';
 }
 function viewMap(){
   ensureGold();
