@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<!-- Codex v29 — personalized introduction -->
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Домик Духа Нового года</title>
+<title>Новогодний домик Духа · для Полины</title>
 <style>
   :root{
     --sky1:#9a92c4; --sky2:#cfc5e0; --sky3:#e8dfe8;
@@ -1174,15 +1176,10 @@ window.openLetter=function(){
     +'<button class="btn" onclick="closeSheet();markLetter()">В домик</button></div>');
 };
 function facadeIntro(){
-  var pct=Math.round(state.done.length/ROOMS.length*100);
   return '<section class="house-intro">'
-    +'<div class="eyebrow">Зимний квест · 2026</div>'
-    +'<h1>Домик Духа <em>Нового года</em></h1>'
-    +'<p>Полина, выбери любое окошко и загляни в комнату.</p>'
-    +'<div class="intro-actions"><button onclick="openLetter()">Письмо Духа</button>'
-    +'</div>'
-    +'<div class="house-progress"><span class="track"><i style="width:'+pct+'%"></i></span>'
-    +'<span>Выполнено '+state.done.length+' из '+ROOMS.length+'</span></div></section>';
+    +'<div class="eyebrow">Зимний квест для Полины · 2026</div>'
+    +'<h1>Новогодний <em>домик Духа</em></h1>'
+    +'<p>Полина, выбери любое окошко и загляни в комнату.</p></section>';
 }
 function viewMap(){
   ensureGold();
