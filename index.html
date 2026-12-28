@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v29 — personalized introduction -->
+<!-- Codex v30 — quest title and text -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Новогодний домик Духа · для Полины</title>
+<title>Квест «В ожидании Нового года» · для Полины</title>
 <style>
   :root{
     --sky1:#9a92c4; --sky2:#cfc5e0; --sky3:#e8dfe8;
@@ -310,7 +310,7 @@
   .sheetWrap .sheet .row .btn{width:auto;flex:1 1 0;min-width:0;margin:0;padding-left:10px;padding-right:10px}
   .sheetWrap .sheet .btn{margin-top:12px}
 
-  /* ================= v18: лендинг и фасад в духе референса «Месяц тепла» ================= */
+  /* ================= v18: лендинг и фасад по референсу «Месяц тепла» ================= */
   body{background:linear-gradient(180deg,#8b83c3 0%,#b39ed4 14%,#dfc0dd 34%,#f7d3d7 56%,#f9dfc7 78%,#efc2ac 100%) fixed}
   #scene::before{content:"";position:absolute;inset:0;background:
     radial-gradient(60% 30% at 12% 16%,rgba(255,236,242,.6),transparent 70%),
@@ -744,7 +744,7 @@ var ROOMS=[
   steps:["Напиши письмо себе в 2027 год","Отправь на свою почту grebpolp@gmail.com","В Gmail: «Отправить по расписанию» → 31.12.2027"],
   q:"Оно уходит сегодня, а приходит ровно через год. Что это?",
   ans:["письмо"]},
- {id:"cookie",emo:"🍪",name:"Пекарня Духа",color:"#e2694f",
+ {id:"cookie",emo:"🍪",name:"Новогодняя пекарня",color:"#e2694f",
   desc:"Испеки печенье или пряники и укрась глазурью. Запах — половина Нового года!",
   steps:["Замеси тесто (вместе со взрослыми)","Вырежи фигурки и испеки","Укрась глазурью"],
   q:"Из теста и тепла, на ёлку попало. Что это?",
@@ -780,23 +780,23 @@ var ROOMS=[
   q:"Кто главный зимний волшебник?",
   ans:["дед мороз","дед","мороз","санта","санта клаус","дедушка мороз"]},
  {id:"museum",emo:"🖼️",name:"Музей волшебства",color:"#8f6bb0",
-  desc:"У Духа Нового года свой музей — но экспонатов пока нет. Ты — главный экскурсовод!",
+  desc:"В музее волшебства пока нет экспонатов. Ты — главный экскурсовод!",
   steps:["Найди дома 5 новогодних «сокровищ»: шарик, снежинку, мандарин, открытку и любую мелочь с историей","Разложи их как экспонаты на столе или полке","Придумай каждому табличку с волшебным названием («Шарик, переживавший прошлый год»)","Проведи экскурсию для семьи"],
-  q:"Что падает с неба и тает в ладони, а в музее Духа хранится вечно?",
+  q:"Что падает с неба и тает в ладони, а в музее волшебства хранится вечно?",
   ans:["снежинка","снежинки","снежинку","снежок"]},
  {id:"fountain",emo:"🍫",name:"Шоколадный фонтан",color:"#a05a34",
-  desc:"В тёмную зимнюю ночь Дух включает самый сладкий фонтан года!",
-  steps:["Растопи шоколад (на водяной бане или в микроволновке — со взрослым)","Нарежь фрукты и приготовь печенье и зефир","Макай и пробуй — это и есть фонтан","Наль себе и Духу какао — за компанию"],
+  desc:"В предновогодний вечер устрой самый сладкий фонтан года!",
+  steps:["Растопи шоколад (на водяной бане или в микроволновке — со взрослым)","Нарежь фрукты и приготовь печенье и зефир","Макай и пробуй — это и есть фонтан","Налей себе какао — за компанию"],
   q:"Из каких бобов делают самый сладкий праздничный напиток?",
   ans:["какао","какао бобы","какао-бобы","шоколад"]},
  {id:"craft",emo:"✂️",name:"Мастерская чудес",color:"#c9504f",
-  desc:"Лучшие подарки — те, что сделаны своими руками. Дух верит в твой талант!",
+  desc:"Лучшие подарки — те, что сделаны своими руками. У тебя всё получится!",
   steps:["Собери материалы: бумага, клей, блёстки, ленточки","Сделай 3 поделки: открытку, ёлочную игрушку и один секретный сюрприз","Подпиши и спрячь до праздника"],
   q:"Чьи узоры зима рисует бесплатно на каждом окне?",
   ans:["мороз","морозные узоры","узоры","иней"]},
  {id:"stars",emo:"✨",name:"Звёздная ночь",color:"#4a5fae",
-  desc:"Небо над домом Духа — самое звёздное в году. Проверь!"
-  ,steps:["Вечером подойди к окну или выйди на балкон","Найди 3 самые яркие звезды (или фонари — если облачно)","Придумай каждой имя и загадай по одному желанию","Помаши Духу рукой — он машет в ответ"],
+  desc:"Какое сегодня небо над домом? Пора искать звёзды!"
+  ,steps:["Вечером подойди к окну или выйди на балкон","Найди 3 самые яркие звезды (или фонари — если облачно)","Придумай каждой имя и загадай по одному желанию","Поделись своими желаниями с близкими"],
   q:"Светит, но не греет, видно ночью, а днём прячется. Что это?",
   ans:["звезда","звёзды","звезды","звезду"]}
 ];
@@ -876,13 +876,13 @@ function garlandHTML(n){
 function viewLetter(){
   return '<div class="hero">'
    +'<div class="hero-script">Домик</div>'
-   +'<div class="hero-caps">Духа Нового года</div>'
+   +'<div class="hero-caps">В ожидании Нового года</div>'
    +'<p class="hero-rules">Открывай карточки,<br>выполняй задания,<br>собирай волшебные снежинки,<br>выигрывай призы</p>'
-   +'<div class="hero-spirit"><img src="'+ICONS.spirit+'" alt="Дух Нового года"></div>'
+   +'<div class="hero-spirit"><img src="'+ICONS.spirit+'" alt="Праздничная иллюстрация"></div>'
    +'</div>'
    +'<div class="letter-card">'
    +'<h1 class="letter-title">Привет, Полина! 👋</h1>'
-   +'<p>Это я — <b>Дух Нового года</b>. Ты меня не видела, но наверняка чувствовала: я прячусь в запахе мандаринов, в огоньках гирлянды и в смехе за праздничным столом.</p>'
+   +'<p>В ожидании праздника загляни в домик. Здесь пахнет мандаринами, горят гирлянды и за каждым окошком спряталась история.</p>'
    +'<p>В этом году ты пошла в <b>5 класс</b> — и впервые побывала за границей, на <b>море в Турции</b>! Вот это год, да?</p>'
    +'<p>Я приготовил тебе испытание: <b>домик с 10 этажами — в нём 20 комнат</b>. В каждом окошке — своё задание и загадка. Проходи комнаты одну за другой, собирай снежинки — и в конце тебя ждут подарки!</p>'
    +'</div>'
@@ -891,7 +891,7 @@ function viewLetter(){
    +'<div class="rule"><h3><span class="rn">1.</span><span>Открывай карточки</span></h3>'
    +'<p>В домике 10 этажей и 20 комнат-окошек. Нажми на любое окошко — внутри тебя ждут своя история, задание и загадка.</p></div>'
    +'<div class="rule"><h3><span class="rn">2.</span><span>Выполняй задания</span></h3>'
-   +'<p>Сделай задание и нажми «Готово!» — получишь <b>+100 ❄</b>. Отгадай загадку Духа — это ещё <b>+30 ❄</b>. А три золотые комнаты ⭐ (ищи звёздочку на окошке) дают за задание вдвое больше — <b>+200 ❄</b>.</p></div>'
+   +'<p>Сделай задание и нажми «Готово!» — получишь <b>+100 ❄</b>. Отгадай загадку — это ещё <b>+30 ❄</b>. А три золотые комнаты ⭐ (ищи звёздочку на окошке) дают за задание вдвое больше — <b>+200 ❄</b>.</p></div>'
    +'<div class="rule"><h3><span class="rn">3.</span><span>Собирай волшебные снежинки</span></h3>'
    +'<p>Снежинки — твоя волшебная валюта. Их приносят задания и загадки. Копи их — они пригодятся для попыток у Двери с подарками!</p></div>'
    +'<div class="rule"><h3><span class="rn">4.</span><span>Выигрывай призы</span></h3>'
@@ -1168,8 +1168,8 @@ function facadePorch(){
   return '<img class="porch-art-small" src="'+doorArt()+'" alt="">';
 }
 window.openLetter=function(){
-  openSheet('<div class="letter-sheet"><h2>Письмо от Духа</h2>'
-    +'<p>Привет, Полина! Это я, Дух Нового года. Ты меня не видела, но наверняка чувствовала в запахе мандаринов, в огоньках гирлянды и в смехе за праздничным столом.</p>'
+  openSheet('<div class="letter-sheet"><h2>Приветствие</h2>'
+    +'<p>Привет, Полина! До Нового года осталось совсем немного. Впереди огоньки, мандарины и праздничные истории.</p>'
     +'<p>В этом году ты пошла в 5 класс и впервые побывала за границей, на море в Турции. Вот это год, да!</p>'
     +'<p>Я приготовил тебе домик с 10 этажами и 20 комнатами. В каждом окошке тебя ждут задание и загадка. Собирай снежинки. В Дверь с подарками можно зайти в любой момент!</p>'
     +'<p>За задание ты получишь 100 снежинок, за загадку ещё 30. В трёх золотых комнатах награда за задание вдвое больше.</p>'
@@ -1177,8 +1177,8 @@ window.openLetter=function(){
 };
 function facadeIntro(){
   return '<section class="house-intro">'
-    +'<div class="eyebrow">Зимний квест для Полины · 2026</div>'
-    +'<h1>Новогодний <em>домик Духа</em></h1>'
+    +'<div class="eyebrow">Квест для Полины · 2026</div>'
+    +'<h1>В ожидании <em>Нового года</em></h1>'
     +'<p>Полина, выбери любое окошко и загляни в комнату.</p></section>';
 }
 function viewMap(){
@@ -1212,7 +1212,7 @@ function viewMap(){
     +'<span class="porch-label"><b>'+esc(edData.door.title)+'</b>'
     +'<small>'+'Сюрпризы ждут за дверью'+'</small>'
     +'<span class="door-action">Войти в дверь →</span></span></button></div>'
-    +'<div class="extra-head"><span>Домик Духа · 2026</span>'
+    +'<div class="extra-head"><span>В ожидании Нового года · 2026</span>'
     +'<button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Наверх ↑</button>'
     +'<button onclick="askReset()">Сбросить прогресс</button></div>';
   return h;
@@ -1263,7 +1263,7 @@ function viewRoom(id){
    +(r.id==='selfie'?(state.selfie?selfieAnswerHTML():'<button class="btn gold" id="selfieBtn" onclick="sendSelfie()">Отправить селфи Деду Морозу 📸</button>'):'')
    +'</div>';
   h+='<div class="card">'
-   +'<h2 style="font-size:19px">❄ Загадка Духа</h2>'
+   +'<h2 style="font-size:19px">❄ Загадка</h2>'
    +'<p>«'+esc(r.q)+'»</p>';
   if(solved){
     h+='<span class="badge solved">✦ Отгадано · +'+RIDDLE_POINTS+' ❄</span>'
@@ -1417,12 +1417,12 @@ function showPrizePop(p){
   }else if(p.joke){
     inner+='<span style="font-size:42px">'+(p.joke.img?'<img class="kniticon2" style="width:76px" src="'+ICONS[p.joke.img]+'" alt="">':p.joke.e)+'</span>'
       +'<div style="font-weight:900;font-size:20px;margin-top:6px">'+esc(p.joke.t)+'</div>'
-      +'<div class="muted">'+(p.again?'этот приз уже был · но он всё ещё смешной 😄':'шутка от Духа Нового года 😄')+'</div>'
+      +'<div class="muted">'+(p.again?'этот приз уже был · но он всё ещё смешной 😄':'шуточный приз 😄')+'</div>'
       +'<button class="btn capt" onclick="closePop()">Вернуться к двери с подарками</button>';
   }else{
     inner+='<span style="font-size:42px">🚪</span>'
       +'<div style="font-weight:900;font-size:20px;margin-top:6px">За дверью пусто!</div>'
-      +'<div class="muted">Но Дух Нового года обнимает тебя 🤗</div>'
+      +'<div class="muted">Скоро можно попробовать снова 🤗</div>'
       +'<button class="btn capt" onclick="closePop()">Ок</button>';
   }
   inner+='</div>';
@@ -1476,7 +1476,7 @@ function openSheet(html){
 window.closeSheet=function(){var d=document.getElementById("sheetWrap");if(d)d.remove();};
 function showCodePrompt(){
   openSheet('<h2>🔑 Секретный код</h2>'
-   +'<p class="muted">Если у тебя есть код от Духа — введи его здесь.</p>'
+   +'<p class="muted">Если у тебя есть секретный код — введи его здесь.</p>'
    +'<input type="text" id="codeIn" placeholder="Секретный код" autocomplete="off" autocapitalize="off" spellcheck="false">'
    +'<div class="row"><button class="btn qopt" style="min-height:54px;margin:0" onclick="closeSheet()">Отмена</button>'
    +'<button class="btn ok blue" onclick="applyCode()">Проверить</button></div>');
@@ -1489,7 +1489,7 @@ window.applyCode=function(){
   if(c==="2026"){state.early=true;save(state);closeSheet();toast("Код верный! Дверь с подарками открывается 🎡");go("final");return;}
   if(c==="мороз"){
     if(state.cheat){closeSheet();toast("Хитрый код уже сработал — он только один раз ❄");return;}
-    state.cheat=true;state.bonus=(state.bonus||0)+1000;save(state);closeSheet();toast("Чит: +1000 ❄ (секрет Духа)");render();return;
+    state.cheat=true;state.bonus=(state.bonus||0)+1000;save(state);closeSheet();toast("Чит: +1000 ❄ (секретный бонус)");render();return;
   }
   toast("Код не подходит 🔒");
   inp.value="";inp.focus();
@@ -1618,7 +1618,7 @@ function edRoomPreview(r){
   return '<div class="ed-preview"><img src="'+SCENES[r.id]+'" alt="">'
     +'<h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p>'
     +'<ol>'+r.steps.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'
-    +'<h3>Загадка Духа</h3><p>'+esc(r.q)+'</p>'
+    +'<h3>Загадка</h3><p>'+esc(r.q)+'</p>'
     +'<p class="ed-note">Ответы для редактора · '+esc(r.ans.join(", "))+'</p></div>';
 }
 function edRoomForm(r){
