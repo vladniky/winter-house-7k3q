@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v31 — festive 2027 roof and greeting -->
+<!-- Codex v32 — animated 2D prize wheel -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -678,6 +678,44 @@ body.map-mode,body.room-mode,body.final-mode{
  .celebration h2{color:#ffe2a3;font-family:Georgia,serif;font-size:clamp(25px,6vw,36px);line-height:1.15;font-weight:400}
  .celebration-sparkles{color:#f7ce80;letter-spacing:.35em;font-size:22px}
  .celebration-lead{font-weight:700;color:#fff0ca}
+.mcard:has(.wheel-stage){
+  background:radial-gradient(ellipse at 50% 0%,#386b59,#193f39 60%,#142f2b);
+  border:1px solid #a87c48;box-shadow:0 12px 30px #10292366;
+}
+.mcard:has(.wheel-stage) .mtitle{color:#ffe2a2}
+.mcard:has(.wheel-stage) .msub{color:#e1ded1}
+.mcard:has(.wheel-stage) .dots{opacity:.35}
+.wheel-stage{
+  position:relative;z-index:1;width:min(100%,320px);aspect-ratio:1;
+  margin:12px auto 0;padding:13px;border-radius:50%;
+  background:radial-gradient(circle,#24453e 57%,#76522e 58%,#e0ad5b 63%,#76502c 66%,#324b41 70%);
+  box-shadow:0 12px 25px #0e201f88,0 0 22px #efc47744,inset 0 0 0 2px #dbb573;
+}
+.prize-rotor{
+  width:100%;height:100%;border-radius:50%;transform:rotate(0deg);
+  animation:prizeWheelIdle 36s linear infinite;will-change:transform;
+}
+.prize-rotor svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes prizeWheelIdle{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.wheel-stage.is-spinning .prize-rotor{animation:none}
+.wheel-pin{
+  position:absolute;z-index:3;left:50%;top:0;transform:translateX(-50%);
+  width:26px;height:34px;background:linear-gradient(90deg,#bd813c,#ffe6a1 48%,#b77a34);
+  clip-path:polygon(0 0,100% 0,88% 55%,50% 100%,12% 55%);
+  filter:drop-shadow(0 2px 2px #392d24);
+}
+.wheel-hub{
+  position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:grid;place-items:center;width:15%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#608f74,#17473e 75%);
+  border:3px solid #e8bb6f;color:#ffe4a0;font-size:clamp(18px,5vw,25px);
+  box-shadow:0 2px 5px #433122aa,inset 0 0 0 1px #8f6335;
+}
+.wheel-caption{position:relative;z-index:1;margin:7px 0 12px;color:#f5dca8;font-size:13px;letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){
+  .prize-rotor{animation:none;will-change:auto}
+}
+
 </style>
 </head>
 <body>
@@ -1314,7 +1352,7 @@ function wheelHTML(){
    +'<div class="branch" style="right:-14px;transform:scaleX(-1)">'+branchSVG()+'</div>'
    +'<div class="mtitle">'+esc(edData.door.title.toLocaleUpperCase("ru"))+'</div>'
    +'<div class="msub">'+esc(edData.door.description)+'<br>Одна попытка — '+SPIN_COST+' ❄ · у тебя попыток: '+attemptsLeft()+'</div>'
-   +'<div class="floaters">'+floatersHTML()+'</div>'
+   +prizeWheelHTML()
    +facadePorch();
   if(!allPrizes){
     h+='<button class="btn capt" onclick="spin()" id="spinBtn"'+(bal<SPIN_COST?' disabled':'')+'>ПОЙМАТЬ ПРИЗ ('+SPIN_COST+' ❄)</button>'
@@ -1362,56 +1400,103 @@ function confetti(){
   }
 }
 
+function wheelPrizes(){
+  return [{key:"ticket",img:ICONS.ticket,t:"Промокод 2000 ₽"}].concat(JOKES.map(function(j,i){
+    return {key:"j"+i,img:j.img?ICONS[j.img]:"",t:j.t};
+  }));
+}
+function wheelPoint(r,a){
+  var t=a*Math.PI/180;
+  return [(150+r*Math.cos(t)).toFixed(2),(150+r*Math.sin(t)).toFixed(2)].join(" ");
+}
+function prizeWheelHTML(){
+  var prizes=wheelPrizes(),n=prizes.length,step=360/n;
+  var colors=[["#41816b","#1d5147"],["#a74955","#742d40"],["#356e70","#174954"],["#86506c","#592e4e"]];
+  var svg='<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'
+    +'<linearGradient id="wheelGold" x2=".15" y2="1"><stop stop-color="#fff0b0"/><stop offset=".35" stop-color="#d89c45"/><stop offset=".65" stop-color="#ffdf91"/><stop offset="1" stop-color="#a86630"/></linearGradient>';
+  colors.forEach(function(c,i){svg+='<linearGradient id="wheelTone'+i+'" x2=".8" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient>';});
+  prizes.forEach(function(_,i){svg+='<clipPath id="wheelClip'+i+'"><rect x="-23" y="-23" width="46" height="46" rx="11"/></clipPath>';});
+  svg+='</defs><circle cx="150" cy="150" r="148" fill="url(#wheelGold)" stroke="#875326" stroke-width="2"/>'
+    +'<circle cx="150" cy="150" r="138" fill="#513b32"/>';
+  prizes.forEach(function(p,i){
+    var a=-90+i*step,start=a-step/2,end=a+step/2;
+    svg+='<path d="M150 150 L'+wheelPoint(134,start)+' A134 134 0 0 1 '+wheelPoint(134,end)+' Z" fill="url(#wheelTone'+(i%colors.length)+')" stroke="#e9b86c" stroke-width="1.5"/>';
+    var t=a*Math.PI/180,x=150+91*Math.cos(t),y=150+91*Math.sin(t);
+    svg+='<g transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(i*step).toFixed(2)+')">'
+      +'<rect x="-26" y="-24" width="52" height="52" rx="13" fill="#392f30" opacity=".55"/>'
+      +'<rect x="-25" y="-25" width="50" height="50" rx="12" fill="url(#wheelGold)"/>';
+    if(p.img)svg+='<image href="'+p.img+'" x="-23" y="-23" width="46" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#wheelClip'+i+')"/>';
+    else svg+='<text x="0" y="9" text-anchor="middle" font-size="28" fill="#fff1ba">✦</text>';
+    svg+='</g>';
+  });
+  for(var i=0;i<32;i++){
+    var a=i*360/32*Math.PI/180;
+    svg+='<circle cx="'+(150+142*Math.cos(a)).toFixed(2)+'" cy="'+(150+142*Math.sin(a)).toFixed(2)+'" r="2.6" fill="#fff0ac" stroke="#a36c32" stroke-width=".8"/>';
+  }
+  svg+='<circle cx="150" cy="150" r="134" fill="none" stroke="#ffe2a1" stroke-width="2"/></svg>';
+  return '<div class="wheel-stage" role="img" aria-label="Колесо с призами">'
+    +'<div class="prize-rotor">'+svg+'</div><span class="wheel-pin" aria-hidden="true"></span>'
+    +'<span class="wheel-hub" aria-hidden="true">✦</span></div>'
+    +'<div class="wheel-caption" aria-live="polite">Колесо призов</div>';
+}
+function animatePrizeWheel(index,done){
+  var stage=document.querySelector(".wheel-stage"),rotor=stage&&stage.querySelector(".prize-rotor");
+  if(!rotor){done();return;}
+  var transform=getComputedStyle(rotor).transform;
+  var matrix=transform==="none"?new DOMMatrixReadOnly():new DOMMatrixReadOnly(transform);
+  var start=(Math.atan2(matrix.b,matrix.a)*180/Math.PI+360)%360;
+  var target=(360-index*360/wheelPrizes().length)%360;
+  var end=start+4*360+(target-start+360)%360;
+  stage.classList.add("is-spinning");
+  var caption=document.querySelector(".wheel-caption");if(caption)caption.textContent="Призы вращаются…";
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced||!rotor.animate){
+    rotor.style.transform="rotate("+target+"deg)";
+    setTimeout(done,150);return;
+  }
+  var anim=rotor.animate([{transform:"rotate("+start+"deg)"},{transform:"rotate("+end+"deg)"}],
+    {duration:2600,easing:"cubic-bezier(.12,.68,.16,1)",fill:"forwards"});
+  var finished=false;
+  function finish(){
+    if(finished)return;finished=true;
+    rotor.style.transform="rotate("+target+"deg)";anim.cancel();done();
+  }
+  anim.onfinish=finish;
+  setTimeout(finish,2850);
+}
 var spinning=false;
 window.spin=function(){
   if(spinning)return;
   if(state.codes.length>=CODES.length){toast("Все промокоды уже пойманы! 🎉");return;}
   if(snowCount()<SPIN_COST){toast("Не хватает снежинок ❄ Нужно "+SPIN_COST);return;}
   spinning=true;
-  state.spins=(state.spins||0)+1;save(state);
-  var mc=document.querySelector(".mcard");
-  if(mc)mc.classList.add("shaking");
-  if(navigator.vibrate)try{navigator.vibrate([40,60,40,60,40]);}catch(e){}
-  setTimeout(function(){
-    if(mc)mc.classList.remove("shaking");
+  state.spins=(state.spins||0)+1;
+  var attempts=state.spins,remaining=CODES.filter(function(c){return state.codes.indexOf(c)<0;});
+  var deadline=CODE_DEADLINES[Math.min(state.codes.length,CODE_DEADLINES.length-1)];
+  var eligible=attempts>=2&&attempts>=(state.lastCodeSpin||0)+2;
+  var winCode=remaining.length>0&&(attempts>=deadline||(eligible&&Math.random()<CODE_CHANCE));
+  var prize,index;
+  if(winCode){
+    prize={code:remaining[0]};index=0;state.codes.push(prize.code);state.lastCodeSpin=attempts;
+  }else{
+    var allIdx=JOKES.map(function(_,i){return i;});
+    var fresh=allIdx.filter(function(i){return (state.won||[]).indexOf(i)<0;});
+    var pool=fresh.length?fresh:allIdx,ji=pool[Math.floor(Math.random()*pool.length)];
+    var isNew=(state.won||[]).indexOf(ji)<0;
+    if(isNew){state.won=(state.won||[]).concat(ji);}
+    prize={joke:JOKES[ji],again:!isNew};index=ji+1;
+  }
+  save(state);
+  var mc=document.querySelector(".mcard"),button=document.getElementById("spinBtn");
+  if(button)button.disabled=true;
+  animatePrizeWheel(index,function(){
     spinning=false;
-    var attempts=state.spins||0;
-    var remaining=CODES.filter(function(c){return state.codes.indexOf(c)<0;});
-    var k=state.codes.length;
-    var deadline=CODE_DEADLINES[Math.min(k,CODE_DEADLINES.length-1)];
-    var eligible=attempts>=2 && attempts>=(state.lastCodeSpin||0)+2;
-    var winCode=remaining.length>0 && (attempts>=deadline || (eligible && Math.random()<CODE_CHANCE));
-    var prize;
-    if(winCode){
-      prize={code:remaining[0]};
-      state.codes.push(prize.code);
-      state.lastCodeSpin=attempts;
-      save(state);
-      confetti();
-    }else{
-      var allIdx=JOKES.map(function(_,i){return i;});
-      var fresh=allIdx.filter(function(i){return (state.won||[]).indexOf(i)<0;});
-      var pool=fresh.length?fresh:allIdx;
-      var ji=pool[Math.floor(Math.random()*pool.length)];
-      var isNew=(state.won||[]).indexOf(ji)<0;
-      if(isNew){state.won=(state.won||[]);state.won.push(ji);save(state);}
-      prize={joke:JOKES[ji],again:!isNew};
-    }
-    showPrizePop(prize);
-  },1000);
+    if(prize.code)confetti();
+    if(mc&&mc.isConnected)showPrizePop(prize);
+    else if(current==="final")render();
+  });
 };
-function floatersHTML(){
-  var remaining=CODES.filter(function(c){return state.codes.indexOf(c)<0;});
-  var its=[];
-  remaining.forEach(function(){its.push({img:ICONS.ticket,t:"Промокод 2000 ₽"});});
-  JOKES.forEach(function(j){its.push({img:j.img?ICONS[j.img]:'',t:j.t});});
-  shuffle(its);
-  return its.map(function(it,i){
-    return '<div class="fitem" title="'+esc(it.t)+'" aria-label="'+esc(it.t)+'" style="animation-delay:-'+(i*0.55).toFixed(2)+'s">'
-      +(it.img?'<img class="kniticon2" style="width:32px;height:32px;border-radius:9px" src="'+it.img+'" alt="">':'')
-      +'</div>';
-  }).join("");
-}
+
 function showPrizePop(p){
   var mc=document.querySelector(".mcard");
   if(!mc){render();return;}
