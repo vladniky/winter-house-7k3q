@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v35 — sequential guide steps -->
+<!-- Codex v36 — locked door and window shutters -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -766,6 +766,36 @@ body.map-mode,body.room-mode,body.final-mode{
  .quest-guide .guide-icon img,.quest-guide .guide-icon svg{width:36px;height:36px}
  .quest-guide strong{font-size:16px}
  .house-intro .quest-guide p{margin:3px 0 0}
+
+ .window-shutters,.open-edges{position:absolute;inset:0;pointer-events:none}
+ .window-shutters{display:flex;gap:2%;padding:2%;background:#74523b;box-shadow:inset 0 0 0 2px #c79b70}
+ .window-shutters i{position:relative;flex:1;overflow:hidden;border:2px solid #aa855d;border-radius:3px;
+   background:repeating-linear-gradient(90deg,#ffffff0b 0 2px,transparent 2px 6px),
+   repeating-linear-gradient(0deg,#305f50 0 8px,#21473b 9px 10px,#6c9173 11px 12px);
+   box-shadow:inset 2px 0 4px #d1b58266,inset -3px 0 5px #142c26aa}
+ .window-shutters i:before,.window-shutters i:after{content:"";position:absolute;left:8%;right:8%;
+   height:7%;background:linear-gradient(#a6ad83,#57745b 65%,#354e40);border:1px solid #304a3b;
+   border-radius:2px;box-shadow:0 2px 3px #162b25a0}
+ .window-shutters i:before{top:18%}.window-shutters i:after{bottom:18%}
+ .window-shutters b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+   display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;
+   background:linear-gradient(#f7d58d,#b97e35);border:1px solid #f7d59a;color:#68441f;
+   font-size:clamp(10px,2.7vw,20px);box-shadow:0 2px 4px #182f25aa}
+ .open-edges{background:linear-gradient(90deg,#345c48 0%,#779172 3%,transparent 5%,transparent 95%,#779172 97%,#345c48 100%)}
+ .window-hit .mark,.window-hit .window-done{z-index:2}
+ .window-hit .mark{top:5%;left:5%}
+ .door-lock,.door-open-glow{position:absolute;pointer-events:none;z-index:2}
+ .door-lock{left:50%;top:37%;transform:translate(-50%,-50%);width:clamp(22px,6%,42px);
+   filter:drop-shadow(0 2px 3px #39271e)}
+ .door-lock svg{display:block;width:100%;height:auto}
+ .door-open-glow{left:39.5%;top:8%;width:21%;height:51%;border-radius:50% 50% 3px 3px / 30% 30% 3px 3px;
+   background:radial-gradient(ellipse at 50% 45%,#fff3b7,#e9a94c 48%,#80502d 85%);
+   box-shadow:inset 0 0 9px #704728,0 0 12px #ffd78688;overflow:hidden}
+ .door-open-glow:after{content:"";position:absolute;inset:0 auto 0 0;width:43%;
+   background:repeating-linear-gradient(0deg,#32674e 0 6px,#4c795c 7px 9px);
+   border:2px solid #b5a16b;border-radius:45% 0 0 0;transform-origin:left center;
+   transform:perspective(100px) rotateY(-46deg)}
+ .entrance:not(.ready) .door-action{filter:saturate(.8)}
 </style>
 </head>
 <body>
@@ -925,7 +955,7 @@ function idxOf(id){for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)return i;r
 /* Баланс = заработано − потрачено на попытки (каждая попытка списывает SPIN_COST) */
 function earnedCount(){var n=(state.bonus||0)+((state.daily||[]).length)*50+((state.quiz||[]).length)*20;state.done.forEach(function(id){n+=TASK_POINTS+(state.gold.indexOf(id)>=0?TASK_POINTS:0);});state.solved.forEach(function(id){n+=RIDDLE_POINTS;});return n;}
 function snowCount(){var n=earnedCount()-(state.spins||0)*SPIN_COST;return n>0?n:0;}
-function allDone(){return state.done.length>=ROOMS.length;}
+function allDone(){return ROOMS.every(function(r){return state.done.indexOf(r.id)>=0;});}
 function newYearReached(){var now=new Date();var ny=new Date(now.getFullYear()+1,0,1,0,0,0,0);return now>=ny;}
 
 function roomIcon(r){var u=ICONS[r.id];return u?'<img class="kniticon" src="'+u+'" alt="">':r.emo;}
@@ -999,7 +1029,16 @@ function viewLetter(){
    +'</div>';
 }
 
-window.openDoor=function(){go("final");};
+window.openDoor=function(){
+  if(!allDone()){showDoorLocked();return;}
+  go("final");
+};
+function showDoorLocked(){
+  var left=ROOMS.filter(function(r){return state.done.indexOf(r.id)<0;}).length;
+  openSheet('<h2>🔒 Дверь пока закрыта</h2><p>Чтобы открыть дверь с подарками, выполни все задания.</p>'
+    +'<p class="muted">Осталось заданий: '+left+' из '+ROOMS.length+'.</p>'
+    +'<button class="btn gold" onclick="closeSheet()">К окошкам</button>');
+}
 window.markLetter=function(){
   state.letter=true;save(state);render();
   var hs=document.querySelector(".house-scene");
@@ -1268,23 +1307,23 @@ window.openLetter=function(){
   openSheet('<div class="letter-sheet"><h2>Приветствие</h2>'
     +'<p>Привет, Полина! До Нового года осталось совсем немного. Впереди огоньки, мандарины и праздничные истории.</p>'
     +'<p>В этом году ты пошла в 5 класс и впервые побывала за границей, на море в Турции. Вот это год, да!</p>'
-    +'<p>Я приготовил тебе домик с 10 этажами и 20 комнатами. В каждом окошке тебя ждут задание и загадка. Собирай снежинки. В Дверь с подарками можно зайти в любой момент!</p>'
+    +'<p>Я приготовил тебе домик с 10 этажами и 20 комнатами. В каждом окошке тебя ждут задание и загадка. Собирай снежинки. Дверь с подарками откроется после всех заданий!</p>'
     +'<p>За задание ты получишь 100 снежинок, за загадку ещё 30. В трёх золотых комнатах награда за задание вдвое больше.</p>'
     +'<button class="btn" onclick="closeSheet();markLetter()">В домик</button></div>');
 };
 function facadeIntro(){
   var windowIcon='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="37" rx="4" fill="#d39a55" stroke="#f8d693" stroke-width="2"/><rect x="11" y="9" width="26" height="28" rx="2" fill="#744b36"/><rect x="14" y="12" width="20" height="22" rx="1" fill="#ffcf79"/><path d="M24 12v22M14 23h20" stroke="#9e6138" stroke-width="2.5"/><path d="M5 38h38v5H5z" fill="#e1ae6e"/><path d="M5 38q5-4 10-1t11-1 10 1 7 0v3H5z" fill="#edf4ff"/><path d="M16 14l5 4-5 3z" fill="#fff1ba" opacity=".8"/></svg>';
   var steps=[
-    [windowIcon,"Открывай окошки","В каждой комнате тебя ждут задание и загадка."],
+    [windowIcon,"Открывай окошки","Нажми на створки, чтобы открыть комнату с заданием и загадкой."],
     [null,"Выполняй задания","За задание получишь 100 ❄, за загадку ещё 30 ❄. В золотых комнатах задание приносит вдвое больше."],
     [null,"Собирай снежинки","Одна попытка в розыгрыше стоит 200 ❄."],
-    [null,"Выигрывай призы","Зайди в дверь с подарками и крути колесо. Тебя ждут промокоды и шуточные призы!"]
+    [null,"Выигрывай призы","Зайди в дверь с подарками и крути колесо."]
   ];
   var icons=[null,ICONS.craft,ICONS.snow,ICONS.ticket];
   return '<section class="house-intro">'
 
     +'<h1>В ожидании <em>Нового года</em></h1>'
-    +'<section class="quest-guide" aria-label="Правила квеста"><h2>Как играть</h2><ol>'
+    +'<section class="quest-guide" aria-label="Правила квеста"><ol>'
     +steps.map(function(s,i){
       var icon=s[0]||'<img src="'+icons[i]+'" alt="">';
       return '<li><span class="guide-icon" aria-hidden="true">'+icon+'</span><div><strong>'+s[1]+'</strong><p>'+s[2]+'</p></div></li>';
@@ -1293,7 +1332,7 @@ function facadeIntro(){
 }
 function viewMap(){
   ensureGold();
-  var ready=true;
+  var ready=allDone();
   var h='<div class="snow-status" aria-label="Снежинки"><span class="flakecount">'
     +'<img class="snowicon" src="'+ICONS.snow+'" alt=""> '+snowCount()+'</span></div>'
     +editorBar()+facadeIntro()+'<div class="house-scene">'
@@ -1308,18 +1347,20 @@ function viewMap(){
       var r=ROOMS[(f-1)*2+c];
       var done=state.done.indexOf(r.id)>=0,solved=state.solved.indexOf(r.id)>=0,gold=state.gold.indexOf(r.id)>=0;
       var left=(c?550:112)/900*100,top=41/370*100,width=238/900*100,height=238/370*100;
-      h+='<button type="button" class="window-hit'+(done&&solved?' finished':'')+'"'
+      h+='<button type="button" class="window-hit'+(done?' finished':' shuttered')+'"'
         +' style="left:'+left+'%;top:'+top+'%;width:'+width+'%;height:'+height+'%"'
-        +' title="'+esc(r.name)+'" aria-label="'+esc(r.name)+(done&&solved?', пройдена':'')+'"'
+        +' title="'+esc(r.name)+'" aria-label="'+esc(r.name)+(done?', задание выполнено':', задание не выполнено')+'"'
         +' onclick="openRoom(\''+r.id+'\')">'
         +'<img src="'+(WINDOW_SCENES[r.id]||SCENES[r.id])+'" alt="">'
+        +(!done?'<span class="window-shutters" aria-hidden="true"><i></i><i></i><b>✦</b></span>':'<span class="open-edges" aria-hidden="true"></span>')
         +(gold?'<span class="mark" aria-hidden="true">★</span>':'')
-        +(done&&solved?'<span class="window-done" aria-hidden="true">✓</span>':'')+'</button>';
+        +(done?'<span class="window-done" aria-hidden="true">✓</span>':'')+'</button>';
     }
     h+='</div>';
   }
   h+='<button type="button" class="entrance'+(ready?' ready':'')+'" aria-label="Войти в дверь: '+esc(edData.door.title)+'" onclick="openDoor()">'
     +'<img class="porch-art" src="'+doorArt()+'" alt="">'
+    +(ready?'<span class="door-open-glow" aria-hidden="true"></span>':'<span class="door-lock" aria-hidden="true"><svg viewBox="0 0 32 36"><path d="M9 15V9a7 7 0 0 1 14 0v6" fill="none" stroke="#f5d38a" stroke-width="4"/><rect x="4" y="13" width="24" height="20" rx="5" fill="#dba553" stroke="#ffe0a0" stroke-width="2"/><circle cx="16" cy="21" r="2.5" fill="#694526"/><path d="M16 21v5" stroke="#694526" stroke-width="2"/></svg></span>')
     +'<span class="door-action" aria-hidden="true">Войти в дверь</span></button></div>';
   return h;
 }
@@ -1524,6 +1565,7 @@ function animatePrizeWheel(index,done){
 }
 var spinning=false;
 window.spin=function(){
+  if(!allDone()){showDoorLocked();return;}
   if(spinning)return;
   if(state.codes.length>=CODES.length){toast("Все промокоды уже пойманы! 🎉");return;}
   if(snowCount()<SPIN_COST){toast("Не хватает снежинок ❄ Нужно "+SPIN_COST);return;}
@@ -1593,7 +1635,7 @@ window.copyCode=function(code){
 function ozonStub(){toast("Подключим позже 🙂");}
 
 /* ---------- actions ---------- */
-window.go=function(v){current=v;render();};
+window.go=function(v){if(v==="final"&&!allDone()){showDoorLocked();return;}current=v;render();};
 window.openRoom=function(id){current="room:"+id;render();};
 window.ozonStub=ozonStub;
 window.appStoreStub=ozonStub;
@@ -1639,7 +1681,7 @@ window.applyCode=function(){
   var inp=document.getElementById("codeIn");
   if(!inp)return;
   var c=(inp.value||"").trim().toLowerCase().replace(/ё/g,"е");
-  if(c==="2027"||c==="2026"){state.early=true;save(state);closeSheet();toast("Код верный! Дверь с подарками открывается 🎡");go("final");return;}
+  if(c==="2027"||c==="2026"){closeSheet();if(!allDone()){showDoorLocked();return;}toast("Дверь с подарками открыта 🎡");go("final");return;}
   if(c==="мороз"){
     if(state.cheat){closeSheet();toast("Хитрый код уже сработал — он только один раз ❄");return;}
     state.cheat=true;state.bonus=(state.bonus||0)+1000;save(state);closeSheet();toast("Чит: +1000 ❄ (секретный бонус)");render();return;
@@ -1920,7 +1962,7 @@ var edOriginalRoom=window.openRoom,edOriginalDoor=window.openDoor;
 window.openRoom=function(id){if(edActive){edOpenRoom(id);return;}edOriginalRoom(id);};
 window.openDoor=function(){
   if(edActive){edOpenDoor(false);return;}
-  go("final");
+  edOriginalDoor();
 };
 
 render();
