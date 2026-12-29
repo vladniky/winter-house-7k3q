@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v34 — entrance button on the door -->
+<!-- Codex v35 — sequential guide steps -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -757,6 +757,15 @@ body.map-mode,body.room-mode,body.final-mode{
  .entrance:focus-visible{outline:none}
  .entrance:focus-visible .door-action{outline:3px solid #fff4bf;outline-offset:3px}
  .entrance:hover .door-action{filter:brightness(1.1)}
+
+ .quest-guide ol{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+   width:100%;margin:0 auto}
+ .quest-guide li,.quest-guide li:first-child{display:grid;grid-template-columns:42px minmax(0,1fr);
+   align-items:center;gap:12px;padding:0 10px;text-align:left}
+ .quest-guide .guide-icon{width:42px;height:42px;justify-self:center}
+ .quest-guide .guide-icon img,.quest-guide .guide-icon svg{width:36px;height:36px}
+ .quest-guide strong{font-size:16px}
+ .house-intro .quest-guide p{margin:3px 0 0}
 </style>
 </head>
 <body>
