@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v43 — family tree tradition -->
+<!-- Codex v44 — temporary access to the prize wheel -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1241,6 +1241,8 @@ var JOKES=[
 ];
 var CODES=["OZON-2000-1","OZON-2000-2","OZON-2000-3","OZON-2000-4","OZON-2000-5"];
 var SPIN_COST=200, TASK_POINTS=100, RIDDLE_POINTS=30;
+// Turn off after the prize wheel has been finalized.
+var GIFT_DOOR_PREVIEW=true;
 /* Дверь с подарками: первый промокод гарантирован не позже 2-й попытки, дальше — не позже
    чем на 5-й, 8-й, 11-й и 14-й попытках. Шанс выиграть раньше — 40 %,
    но два промокода подряд не выпадают (между ними всегда шуточный приз). */
@@ -1259,6 +1261,7 @@ function idxOf(id){for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)return i;r
 function earnedCount(){var n=(state.bonus||0)+((state.daily||[]).length)*50+((state.quiz||[]).length)*20;state.done.forEach(function(id){n+=TASK_POINTS+(state.gold.indexOf(id)>=0?TASK_POINTS:0);});state.solved.forEach(function(id){n+=RIDDLE_POINTS;});return n;}
 function snowCount(){var n=earnedCount()-(state.spins||0)*SPIN_COST;return n>0?n:0;}
 function allDone(){return ROOMS.every(function(r){return state.done.indexOf(r.id)>=0;});}
+function canOpenGiftDoor(){return GIFT_DOOR_PREVIEW||allDone();}
 function newYearReached(){var now=new Date();var ny=new Date(now.getFullYear()+1,0,1,0,0,0,0);return now>=ny;}
 
 function roomIcon(r){var u=ICONS[r.id];return u?'<img class="kniticon" src="'+u+'" alt="">':r.emo;}
@@ -1333,7 +1336,7 @@ function viewLetter(){
 }
 
 window.openDoor=function(){
-  if(!allDone()){showDoorLocked();return;}
+  if(!canOpenGiftDoor()){showDoorLocked();return;}
   go("final");
 };
 function showDoorLocked(){
@@ -1635,7 +1638,7 @@ function facadeIntro(){
 }
 function viewMap(){
   ensureGold();
-  var ready=allDone();
+  var ready=canOpenGiftDoor();
   var h='<div class="snow-status" aria-label="Снежинки"><span class="flakecount">'
     +'<img class="snowicon" src="'+ICONS.snow+'" alt=""> '+snowCount()+'</span></div>'
     +editorBar()+facadeIntro()+'<div class="house-scene">'
@@ -1853,7 +1856,7 @@ function animatePrizeWheel(index,done){
 }
 var spinning=false;
 window.spin=function(){
-  if(!allDone()){showDoorLocked();return;}
+  if(!canOpenGiftDoor()){showDoorLocked();return;}
   if(spinning)return;
   if(state.codes.length>=CODES.length){toast("Все промокоды уже пойманы! 🎉");return;}
   if(snowCount()<SPIN_COST){toast("Не хватает снежинок ❄ Нужно "+SPIN_COST);return;}
@@ -1923,7 +1926,7 @@ window.copyCode=function(code){
 function ozonStub(){toast("Подключим позже 🙂");}
 
 /* ---------- actions ---------- */
-window.go=function(v){if(v==="final"&&!allDone()){showDoorLocked();return;}current=v;render();};
+window.go=function(v){if(v==="final"&&!canOpenGiftDoor()){showDoorLocked();return;}current=v;render();};
 window.openRoom=function(id){current="room:"+id;render();};
 window.ozonStub=ozonStub;
 window.appStoreStub=ozonStub;
@@ -2024,7 +2027,7 @@ window.applyCode=function(){
   var inp=document.getElementById("codeIn");
   if(!inp)return;
   var c=(inp.value||"").trim().toLowerCase().replace(/ё/g,"е");
-  if(c==="2027"||c==="2026"){closeSheet();if(!allDone()){showDoorLocked();return;}toast("Дверь с подарками открыта 🎡");go("final");return;}
+  if(c==="2027"||c==="2026"){closeSheet();if(!canOpenGiftDoor()){showDoorLocked();return;}toast("Дверь с подарками открыта 🎡");go("final");return;}
   if(c==="мороз"){
     if(state.cheat){closeSheet();toast("Хитрый код уже сработал — он только один раз ❄");return;}
     state.cheat=true;state.bonus=(state.bonus||0)+1000;save(state);closeSheet();toast("Чит: +1000 ❄ (секретный бонус)");render();return;
