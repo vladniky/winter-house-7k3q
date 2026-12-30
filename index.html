@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v54 — simpler riddles -->
+<!-- Codex v55 — wooden window shutters -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -780,20 +780,39 @@ body.map-mode,body.room-mode,body.final-mode{
  .house-intro .quest-guide p{margin:3px 0 0}
 
  .window-shutters,.open-edges{position:absolute;inset:0;pointer-events:none}
- .window-shutters{display:flex;gap:2%;padding:2%;background:#493626;box-shadow:inset 0 0 0 2px #a48155}
- .window-shutters i{position:relative;flex:1;overflow:hidden;border:2px solid #aa855d;border-radius:3px;
-   background:repeating-linear-gradient(90deg,#ffffff0b 0 2px,transparent 2px 6px),
-   repeating-linear-gradient(0deg,#305f50 0 8px,#21473b 9px 10px,#6c9173 11px 12px);
-   box-shadow:inset 2px 0 4px #d1b58266,inset -3px 0 5px #142c26aa}
- .window-shutters i:before,.window-shutters i:after{content:"";position:absolute;left:8%;right:8%;
-   height:7%;background:linear-gradient(#a6ad83,#57745b 65%,#354e40);border:1px solid #304a3b;
-   border-radius:2px;box-shadow:0 2px 3px #162b25a0}
- .window-shutters i:before{top:18%}.window-shutters i:after{bottom:18%}
- .window-shutters b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-   display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;
-   background:linear-gradient(#f7d58d,#b97e35);border:1px solid #f7d59a;color:#68441f;
-   font-size:clamp(10px,2.7vw,20px);box-shadow:0 2px 4px #182f25aa}
- .open-edges{background:linear-gradient(90deg,#345c48 0%,#779172 3%,transparent 5%,transparent 95%,#779172 97%,#345c48 100%)}
+ .window-shutters{
+   display:flex;gap:2%;padding:2%;overflow:hidden;
+   background:linear-gradient(90deg,#2c1a14 48%,#de9d52 49%,#ffce87 50%,#de9d52 51%,#2c1a14 52%);
+   box-shadow:inset 0 0 0 1px #b58b5e,inset 0 0 8px #2c1713
+ }
+ .window-shutters i{
+   flex:1;position:relative;min-width:0;overflow:hidden;border:1px solid #9a6344;border-radius:3px;
+   background:
+     repeating-linear-gradient(86deg,#fbd7a311 0 1px,transparent 1px 5px,#21110c22 5px 6px,transparent 6px 9px),
+     linear-gradient(140deg,#9a5d40 0%,#773f2e 46%,#4c251d 100%);
+   box-shadow:inset 1px 1px 0 #fbc58280,inset -2px -2px 4px #2a1414b3,0 1px 3px #20130e
+ }
+ .window-shutters i::before,.window-shutters i::after{
+   content:"";position:absolute;left:15%;right:15%;height:34%;border-radius:3px;
+   border:1px solid #a36948;
+   background:
+     repeating-linear-gradient(94deg,#ffd5a214 0 1px,transparent 1px 4px,#2b140d29 4px 5px,transparent 5px 9px),
+     linear-gradient(150deg,#6c3225,#8c4b35 60%,#6b3428);
+   box-shadow:inset 1px 2px 4px #391c17,inset -1px -1px 0 #d8926166,0 1px 0 #efb37c55
+ }
+ .window-shutters i::before{top:9%}
+ .window-shutters i::after{bottom:9%}
+ .window-shutters b{
+   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18%;height:6%;
+   filter:drop-shadow(0 1px 1px #291712)
+ }
+ .window-shutters b::before,.window-shutters b::after{
+   content:"";position:absolute;top:0;width:36%;height:100%;border-radius:50%;
+   border:1px solid #d59e56;background:radial-gradient(circle at 34% 26%,#ffe4a8 10%,#c88a42 66%,#805023)
+ }
+ .window-shutters b::before{left:0}
+ .window-shutters b::after{right:0}
+ .open-edges{background:linear-gradient(90deg,#5b3526 0%,#af7954 3%,transparent 5%,transparent 95%,#af7954 97%,#5b3526 100%)}
  .window-hit .mark,.window-hit .window-done{z-index:2}
  .window-hit .mark{top:5%;left:5%}
  .door-lock{position:absolute;pointer-events:none;z-index:2}
@@ -1712,7 +1731,7 @@ function viewMap(){
         +' onclick="openRoom(\''+r.id+'\')">'
         +'<img src="'+(WINDOW_SCENES[r.id]||SCENES[r.id])+'" alt="">'
         +'<span class="window-number" aria-hidden="true">'+number+'</span>'
-        +(!done?'<span class="window-shutters" aria-hidden="true"><i></i><i></i><b>✦</b></span>':'<span class="open-edges" aria-hidden="true"></span>')
+        +(!done?'<span class="window-shutters" aria-hidden="true"><i></i><i></i><b></b></span>':'<span class="open-edges" aria-hidden="true"></span>')
         +(done?'<span class="window-done" aria-hidden="true">✓</span>':'')+'</button>';
     }
     h+='</div>';
