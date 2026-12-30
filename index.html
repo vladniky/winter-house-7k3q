@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<!-- Codex v51 — approved prize names -->
+<!-- Codex v52 — gift under the tree message -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1830,7 +1830,7 @@ function confetti(){
 }
 
 function basePrizeOptions(){
-  return [{key:"ticket",id:"ticket",img:ICONS.ticket,t:GIFT_PROMO_TITLE,quip:"Самое время выбрать подарок!"}].concat(JOKES.map(function(j,i){
+  return [{key:"ticket",id:"ticket",img:ICONS.ticket,t:GIFT_PROMO_TITLE,quip:"Твой подарок будет ждать тебя под ёлочкой в новом году!"}].concat(JOKES.map(function(j,i){
     return {key:"j"+i,id:j.img,img:ICONS[j.img],t:j.t,quip:j.quip};
   }));
 }
